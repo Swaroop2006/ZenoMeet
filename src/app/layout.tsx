@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { TRPCReactProvider } from "@/trpc/client";
+import { ThemeProvider } from "@/contexts/theme-context";
 import "./globals.css";
 import { Toaster } from "sonner";
 import {NuqsAdapter} from 'nuqs/adapters/next'
@@ -25,7 +26,11 @@ export default function RootLayout({
   return (
     <NuqsAdapter>
     <TRPCReactProvider>
-    <html lang="en">
+    <ThemeProvider
+      defaultTheme="system"
+      storageKey="zenomeet-theme"
+    >
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.className} antialiased`}
       >
@@ -33,6 +38,7 @@ export default function RootLayout({
         {children}
       </body>
     </html>
+    </ThemeProvider>
     </TRPCReactProvider>
     </NuqsAdapter>
   );

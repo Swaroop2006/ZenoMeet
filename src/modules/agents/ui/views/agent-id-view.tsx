@@ -135,7 +135,7 @@ export const AgentIdView = ({ agentId }: Props) => {
 								<div className="flex gap-3 w-full sm:w-auto">
 									<button
 										onClick={() => setUpdateAgentDialogOpen(true)}
-										className="flex-1 sm:flex-none bg-white/90 cursor-pointer hover:bg-white text-blue-700 hover:text-blue-800 shadow-lg hover:shadow-xl transition-all duration-200 px-6 py-2.5 rounded-xl font-medium group flex items-center justify-center gap-2"
+										className="flex-1 sm:flex-none bg-background/90 dark:bg-slate-800/90 cursor-pointer hover:bg-background dark:hover:bg-slate-800 text-blue-700 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-200 shadow-lg hover:shadow-xl transition-all duration-200 px-6 py-2.5 rounded-xl font-medium group flex items-center justify-center gap-2"
 									>
 										<Edit3Icon className="w-4 h-4 group-hover:rotate-12 transition-transform duration-200" />
 										Edit Agent

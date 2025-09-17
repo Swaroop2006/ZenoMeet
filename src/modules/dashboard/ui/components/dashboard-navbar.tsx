@@ -5,6 +5,8 @@ import { useSidebar } from '@/components/ui/sidebar'
 import { PanelBottomCloseIcon, PanelLeftIcon, SearchIcon } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import DashboardCommand from './dashboard-command'
+import { ThemeToggle, ThemeToggleSwitch } from '@/components/theme-toggle'
+import { DashboardProgressDisplay } from './dashboard-progress-display'
 
 const DashboardNavbar = () => {
 
@@ -25,7 +27,7 @@ const DashboardNavbar = () => {
   return (
     <>
     <DashboardCommand open={commandOPen} setOpen={setCommandOpen}/>
-    <nav className='flex px-4 gap-x-2 items-center py-3 border-b bg-background'>
+    <nav className='flex px-4 gap-x-4 items-center py-3 border-b bg-background'>
       <Button className='size-9' variant="outline" onClick={toggleSidebar}>
        {(state === "collapsed" || isMobile) ?  <PanelLeftIcon className='size-4'/>: <PanelBottomCloseIcon/>}
       </Button>
@@ -43,6 +45,16 @@ const DashboardNavbar = () => {
           <span className='text-xs'>&#8984;</span>
         </kbd>
       </Button>
+      
+      {/* Progress Display */}
+      <div className="flex-1 flex justify-center">
+        <DashboardProgressDisplay />
+      </div>
+      
+      {/* Theme Toggle */}
+      <div className="ml-4">
+        <ThemeToggleSwitch />
+      </div>
     </nav>
     </>
   )

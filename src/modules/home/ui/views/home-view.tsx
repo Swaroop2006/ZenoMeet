@@ -1,17 +1,15 @@
 'use client'
 
-
-import { Button } from '@/components/ui/button';
-import { authClient } from '@/lib/auth-client'
-import { useTRPC } from '@/trpc/client';
-import { useQuery } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
+import { PremiumAnalyticsDashboard } from '@/modules/analytics/ui/views/premium-analytics-dashboard'
+import { Suspense } from 'react'
+import { AnalyticsDashboardSkeleton } from '@/modules/analytics/ui/components/analytics-skeleton'
 
 export const HomeView = () => {
-
   return (
-    <div >
-     Home view
+    <div className="container mx-auto p-6">
+      <Suspense fallback={<AnalyticsDashboardSkeleton />}>
+        <PremiumAnalyticsDashboard />
+      </Suspense>
     </div>
   )
 }

@@ -98,7 +98,7 @@ export function DataTable<TData, TValue>({
           <div
             onClick={() => onRowClick?.(row.original)}
             key={row.id}
-            className="group cursor-pointer bg-white rounded-xl border border-gray-200/80 shadow-sm hover:shadow-lg hover:border-blue-300/50 transition-all duration-300 overflow-hidden"
+            className="group cursor-pointer bg-card rounded-xl border border-border shadow-sm hover:shadow-lg hover:border-blue-300/50 dark:hover:border-blue-600/50 transition-all duration-300 overflow-hidden"
           >
             {/* Card Header with gradient */}
             <div className="h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
@@ -106,7 +106,7 @@ export function DataTable<TData, TValue>({
             <div className="p-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {row.getVisibleCells().map((cell, index) => (
-                  <div key={cell.id} className={`${index === 0 ? 'lg:border-r lg:border-gray-100 lg:pr-8' : ''}`}>
+                  <div key={cell.id} className={`${index === 0 ? 'lg:border-r lg:border-border lg:pr-8' : ''}`}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </div>
                 ))}
@@ -114,13 +114,13 @@ export function DataTable<TData, TValue>({
             </div>
             
             {/* Card Footer with subtle pattern */}
-            <div className="h-2 bg-gradient-to-r from-gray-50 to-blue-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="h-2 bg-gradient-to-r from-muted/50 to-blue-50/30 dark:from-muted/30 dark:to-blue-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           </div>
         ))
       ) : (
-        <div className="text-center text-muted-foreground py-12 bg-gray-50/50 rounded-xl border-2 border-dashed border-gray-200">
+        <div className="text-center text-muted-foreground py-12 bg-muted/50 rounded-xl border-2 border-dashed border-border">
           <div className="space-y-2">
-            <h3 className="font-medium text-gray-900">No agents found</h3>
+            <h3 className="font-medium text-foreground">No agents found</h3>
             <p className="text-sm">Create your first agent to get started.</p>
           </div>
         </div>

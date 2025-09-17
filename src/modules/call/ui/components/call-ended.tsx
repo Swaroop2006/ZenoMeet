@@ -39,7 +39,7 @@ export const CallEnded = () => {
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="w-full max-w-md"
       >
-        <Card className="border-0 shadow-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
+        <Card className="border-0 shadow-2xl bg-background/80 dark:bg-slate-800/80 backdrop-blur-sm">
           <CardContent className="p-8">
             {/* Icon and Status */}
             <div className="flex flex-col items-center text-center space-y-6">
@@ -71,8 +71,8 @@ export const CallEnded = () => {
                 transition={{ delay: 0.3 }}
                 className="space-y-2"
               >
-                <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Call Ended</h1>
-                <p className="text-slate-600 dark:text-slate-400">Thank you for joining the meeting</p>
+                <h1 className="text-2xl font-semibold text-foreground">Call Ended</h1>
+                <p className="text-muted-foreground">Thank you for joining the meeting</p>
               </motion.div>
 
               {/* Summary Status */}
@@ -82,7 +82,7 @@ export const CallEnded = () => {
                 transition={{ delay: 0.4 }}
                 className="w-full space-y-3"
               >
-                <div className="flex items-center justify-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
                   <Clock className="w-4 h-4" />
                   <span>{showSummaryReady ? "Summary ready!" : "Generating summary..."}</span>
                 </div>
@@ -97,7 +97,7 @@ export const CallEnded = () => {
                       className="space-y-2"
                     >
                       <Progress value={summaryProgress} className="h-2" />
-                      <p className="text-xs text-slate-500 dark:text-slate-500">{summaryProgress}% complete</p>
+                      <p className="text-xs text-muted-foreground">{summaryProgress}% complete</p>
                     </motion.div>
                   ) : (
                     <motion.div
@@ -166,7 +166,7 @@ export const CallEnded = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
-                className="text-xs text-slate-500 dark:text-slate-500 text-center"
+                className="text-xs text-muted-foreground text-center"
               >
                 Meeting data is automatically saved to your account
               </motion.div>

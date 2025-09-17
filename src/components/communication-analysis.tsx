@@ -362,13 +362,13 @@ const CommunicationAnalysis = ({ data }: { data: any }) => {
 
   if (!analysis) {
     return (
-      <div className="bg-white rounded-xl border border-slate-200 p-8">
+      <div className="bg-card rounded-xl border p-8">
         <div className="text-center">
           <div className="p-4 bg-slate-100 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
             <MessageSquare className="h-10 w-10 text-slate-400" />
           </div>
-          <h4 className="text-lg font-semibold text-slate-900 mb-2">No Data Available</h4>
-          <p className="text-slate-600">Please provide transcript or summary data for analysis</p>
+          <h4 className="text-lg font-semibold text-foreground mb-2">No Data Available</h4>
+          <p className="text-muted-foreground">Please provide transcript or summary data for analysis</p>
         </div>
       </div>
     );
@@ -399,7 +399,7 @@ const CommunicationAnalysis = ({ data }: { data: any }) => {
   return (
     <div className="space-y-8">
       {/* Main Analysis Dashboard */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-card rounded-xl border shadow-sm overflow-hidden">
         <div className="bg-gradient-to-r from-slate-900 to-slate-800 p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
@@ -451,8 +451,8 @@ const CommunicationAnalysis = ({ data }: { data: any }) => {
                   <div className="text-xs font-medium text-slate-600 uppercase tracking-wide">Expressiveness</div>
                 </div>
               </div>
-              <div className="text-sm text-slate-700 font-medium mb-2">Tone Quality</div>
-              <div className="text-xs text-slate-600 capitalize bg-white px-2 py-1 rounded-full">
+              <div className="text-sm text-foreground font-medium mb-2">Tone Quality</div>
+              <div className="text-xs text-muted-foreground capitalize bg-background px-2 py-1 rounded-full">
                 {analysis.toneAnalysis.dominantTone} tone
               </div>
             </div>
@@ -470,8 +470,8 @@ const CommunicationAnalysis = ({ data }: { data: any }) => {
                   <div className="text-xs font-medium text-slate-600 uppercase tracking-wide">Clarity</div>
                 </div>
               </div>
-              <div className="text-sm text-slate-700 font-medium mb-2">Articulation</div>
-              <div className="text-xs text-slate-600 bg-white px-2 py-1 rounded-full">
+              <div className="text-sm text-foreground font-medium mb-2">Articulation</div>
+              <div className="text-xs text-muted-foreground bg-background px-2 py-1 rounded-full">
                 {analysis.speechClarity.fillerWordsCount} filler words
               </div>
             </div>
@@ -502,7 +502,7 @@ const CommunicationAnalysis = ({ data }: { data: any }) => {
       </div>
 
       {/* Insights Section */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
+      <div className="bg-card rounded-xl border shadow-sm">
         <div className="border-b border-slate-200 p-6">
           <div className="flex items-center space-x-3">
             <div className="p-2 bg-indigo-100 rounded-lg">

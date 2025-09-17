@@ -26,7 +26,7 @@ const Transcript = ({ meetingId }: Props) => {
   );
 
   return (
-    <div className=" bg-white rounded-lg border px-4 py-5 flex flex-col gap-y-4 w-full">
+    <div className="bg-card rounded-lg border px-4 py-5 flex flex-col gap-y-4 w-full">
       <p className="text-sm font-medium">Transcript</p>
       <div className="relative">
         <Input
@@ -43,7 +43,7 @@ const Transcript = ({ meetingId }: Props) => {
             return (
               <div
                 key={item.start_ts}
-                className="flex flex-col gap-y-2 hover:bg-muted p-4 rounded-md border">
+                className="flex flex-col gap-y-2 hover:bg-muted/50 p-4 rounded-md border">
                 <div className="flex gap-x-2 items-center">
                   <Avatar className="size-6">
                     <AvatarImage
@@ -63,7 +63,7 @@ const Transcript = ({ meetingId }: Props) => {
                   </p>
                 </div>
                 <Highlighter
-                  className="text-sm text-neutral-700"
+                  className="text-sm text-foreground"
                   highlightClassName="bg-yellow-200"
                   searchWords={[searchQuery]}
                   autoEscape={true}

@@ -351,15 +351,15 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
 
   if (isAnalyzing) {
     return (
-      <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
+      <div className="bg-background/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/20 overflow-hidden">
         <div className="p-8">
           <div className="flex items-center space-x-3 mb-6">
             <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center">
               <Brain className="w-6 h-6 text-white animate-pulse" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">Azure AI Sentiment Analysis</h2>
-              <p className="text-gray-600">Enterprise-grade emotional intelligence</p>
+              <h2 className="text-2xl font-bold text-foreground">Azure AI Sentiment Analysis</h2>
+              <p className="text-muted-foreground">Enterprise-grade emotional intelligence</p>
             </div>
           </div>
           
@@ -368,8 +368,8 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
               <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mb-4 mx-auto">
                 <Activity className="w-10 h-10 text-white animate-bounce" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">AI Analysis in Progress</h3>
-              <p className="text-gray-600 mb-4">{analysisStage}</p>
+              <h3 className="text-xl font-semibold text-foreground mb-2">AI Analysis in Progress</h3>
+              <p className="text-muted-foreground mb-4">{analysisStage}</p>
               <div className="w-64 h-2 bg-gray-200 rounded-full overflow-hidden mx-auto">
                 <div className="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full transition-all duration-1000" 
                      style={{ width: isAnalyzing ? '75%' : '100%' }}></div>
@@ -383,12 +383,12 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
 
   if (!analysis) {
     return (
-      <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
+      <div className="bg-background/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/20 overflow-hidden">
         <div className="p-8">
           <div className="text-center py-16">
             <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">Analysis Failed</h3>
-            <p className="text-gray-600">Unable to connect to Azure Text Analytics. Please check your configuration.</p>
+            <h3 className="text-xl font-semibold text-foreground mb-2">Analysis Failed</h3>
+            <p className="text-muted-foreground">Unable to connect to Azure Text Analytics. Please check your configuration.</p>
           </div>
         </div>
       </div>
@@ -398,7 +398,7 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
+      <div className="bg-background/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/20 overflow-hidden">
         <div className="p-8">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center space-x-3">
@@ -406,8 +406,8 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
                 <Brain className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">Azure AI Sentiment Analysis</h2>
-                <p className="text-gray-600">Enterprise-grade emotional intelligence insights</p>
+                <h2 className="text-2xl font-bold text-foreground">Azure AI Sentiment Analysis</h2>
+                <p className="text-muted-foreground">Enterprise-grade emotional intelligence insights</p>
               </div>
             </div>
             <div className="bg-blue-100 text-blue-800 border-blue-200 px-3 py-1 rounded-full text-sm border flex items-center">
@@ -464,23 +464,23 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
       {/* Detailed Analysis */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Emotional Breakdown */}
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-6">
+        <div className="bg-background/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/20 p-6">
           <div className="flex items-center space-x-2 mb-4">
             <Heart className="w-5 h-5 text-rose-500" />
-            <h3 className="text-lg font-semibold text-gray-900">Emotional Analysis</h3>
+            <h3 className="text-lg font-semibold text-foreground">Emotional Analysis</h3>
           </div>
           <div className="space-y-4">
             {Object.entries(analysis.detailed.emotions).map(([emotion, score]) => (
               <div key={emotion} className="flex items-center justify-between">
-                <span className="text-gray-700 capitalize">{emotion}</span>
+                <span className="text-foreground capitalize">{emotion}</span>
                 <div className="flex items-center space-x-2">
-                  <div className="w-32 h-2 bg-gray-200 rounded-full">
+                  <div className="w-32 h-2 bg-muted rounded-full">
                     <div 
                       className="h-full bg-gradient-to-r from-rose-400 to-pink-500 rounded-full transition-all duration-1000" 
                       style={{ width: `${(score as number) * 100}%` }}
                     />
                   </div>
-                  <span className="text-sm font-medium text-gray-900 w-12">
+                  <span className="text-sm font-medium text-foreground w-12">
                     {Math.round((score as number) * 100)}%
                   </span>
                 </div>
@@ -490,28 +490,28 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
         </div>
 
         {/* Business Insights */}
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-6">
+        <div className="bg-background/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/20 p-6">
           <div className="flex items-center space-x-2 mb-4">
             <Lightbulb className="w-5 h-5 text-yellow-500" />
-            <h3 className="text-lg font-semibold text-gray-900">Business Insights</h3>
+            <h3 className="text-lg font-semibold text-foreground">Business Insights</h3>
           </div>
           <div className="space-y-4">
             {analysis.insights.map((insight, index) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+              <div key={index} className="flex items-start space-x-3 p-3 bg-card rounded-lg">
                 <div className={`w-2 h-2 rounded-full mt-2 ${
                   insight.severity === 'high' ? 'bg-red-500' : 
                   insight.severity === 'medium' ? 'bg-yellow-500' : 'bg-green-500'
                 }`} />
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="font-medium text-gray-900">{insight.title}</p>
+                    <p className="font-medium text-foreground">{insight.title}</p>
                     {insight.actionable && (
                       <div className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
                         Actionable
                       </div>
                     )}
                   </div>
-                  <p className="text-sm text-gray-600">{insight.description}</p>
+                  <p className="text-sm text-muted-foreground">{insight.description}</p>
                 </div>
               </div>
             ))}
@@ -521,10 +521,10 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
 
       {/* Key Phrases and Entities */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-6">
+        <div className="bg-background/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/20 p-6">
           <div className="flex items-center space-x-2 mb-4">
             <MessageSquare className="w-5 h-5 text-blue-500" />
-            <h3 className="text-lg font-semibold text-gray-900">Key Phrases</h3>
+            <h3 className="text-lg font-semibold text-foreground">Key Phrases</h3>
           </div>
           <div className="flex flex-wrap gap-2">
             {analysis.detailed.keyPhrases.map((phrase, index) => (
@@ -535,21 +535,21 @@ const EnhancedSentimentAnalysis = ({ data }: { data: any }) => {
           </div>
         </div>
 
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-6">
+        <div className="bg-background/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/20 p-6">
           <div className="flex items-center space-x-2 mb-4">
             <Target className="w-5 h-5 text-purple-500" />
-            <h3 className="text-lg font-semibold text-gray-900">Recognized Entities</h3>
+            <h3 className="text-lg font-semibold text-foreground">Recognized Entities</h3>
           </div>
           <div className="space-y-3">
             {analysis.detailed.entities.map((entity, index) => (
-              <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+              <div key={index} className="flex items-center justify-between p-2 bg-card rounded-lg">
                 <div>
-                  <span className="font-medium text-gray-900">{entity.text}</span>
+                  <span className="font-medium text-foreground">{entity.text}</span>
                   <div className="ml-2 bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded inline-block">
                     {entity.category}
                   </div>
                 </div>
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-muted-foreground">
                   {Math.round(entity.confidence * 100)}%
                 </span>
               </div>

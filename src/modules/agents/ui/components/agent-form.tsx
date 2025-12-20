@@ -176,6 +176,44 @@ const AgentForm = ({
     const router = useRouter();
     const queryClient = useQueryClient();
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+    const [isGenerating, setIsGenerating] = useState(false);
+
+    const generateInstructions = useMutation(
+        trpc.agents.generateInstructions.mutationOptions({
+            onSuccess: (data) => {
+                toast.dismiss("generating");
+                if (data.success && data.instructions) {
+                    form.setValue("instructions", data.instructions, { 
+                        shouldDirty: true, 
+                        shouldValidate: true 
+                    });
+                    toast.success("AI-generated instructions added successfully!");
+                }
+                setIsGenerating(false);
+            },
+            onError: (error: any) => {
+                toast.dismiss("generating");
+                console.error("Error generating instructions:", error);
+                setIsGenerating(false);
+                
+                // Provide helpful error messages
+                if (error.message?.includes("quota") || error.message?.includes("rate limit")) {
+                    toast.error("You've hit the free tier limit. Please wait a minute and try again.");
+                    return;
+                }
+
+                if (error.message?.includes("API key") || error.message?.includes("not configured")) {
+                    toast.error("Gemini API is not configured. Please add your API key to the .env.local file.");
+                } else if (error.message?.includes("quota")) {
+                    toast.error("API quota exceeded. Please try again later.");
+                } else if (error.message?.includes("network")) {
+                    toast.error("Network error. Please check your internet connection.");
+                } else {
+                    toast.error(error.message || "Failed to generate instructions. Please try again.");
+                }
+            }
+        })
+    );
 
     const createAgent = useMutation(
         trpc.agents.create.mutationOptions({
@@ -280,6 +318,23 @@ const AgentForm = ({
     };
 
     const generateSampleInstructions = () => {
+        const agentName = form.watch("name");
+        
+        if (!agentName || agentName.trim().length === 0) {
+            toast.error("Please enter an agent name first before generating instructions.");
+            return;
+        }
+
+        setIsGenerating(true);
+        toast.loading("Generating AI instructions...", { id: "generating" });
+        
+        generateInstructions.mutate({
+            agentName: agentName.trim()
+        });
+    };
+
+    // Optional fallback function for when AI generation fails
+    const generateFallbackInstructions = () => {
         const samples = [
            "You are a helpful assistant specialized in code reviews. Provide constructive feedback, suggest improvements, and highlight best practices.",
             "You are an expert interview coach. Help users prepare for job interviews by providing practice questions, feedback, and career advice.",
@@ -395,10 +450,19 @@ const AgentForm = ({
                                             size="sm"
                                             onClick={generateSampleInstructions}
                                             className="h-7 px-2 text-xs"
-                                            disabled={isPending}
+                                            disabled={isPending || isGenerating}
                                         >
-                                            <Sparkles className="h-3 w-3 mr-1" />
-                                            Generate Sample
+                                            {isGenerating ? (
+                                                <>
+                                                    <Loader2 className="h-3 w-3 mr-1 animate-spin" />
+                                                    Generating...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Sparkles className="h-3 w-3 mr-1" />
+                                                    AI Generate
+                                                </>
+                                            )}
                                         </Button>
                                     </div>
                                     <FormControl>

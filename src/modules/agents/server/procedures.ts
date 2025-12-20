@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import {and, desc, eq, getTableColumns, ilike, sql} from 'drizzle-orm'
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE, MIN_PAGE_SIZE } from "@/constants";
 import { count } from "drizzle-orm";
+import { generateAgentInstructions } from "@/lib/gemini";
 
 
 export const agentsRouter = createTRPCRouter({
@@ -145,5 +146,24 @@ export const agentsRouter = createTRPCRouter({
         }).returning()
 
         return createdAgent;
+    }),
+
+    generateInstructions: protectedProcedure
+    .input(z.object({
+        agentName: z.string().min(1, "Agent name is required")
+    }))
+    .mutation(async ({input, ctx}) => {
+        try {
+            const instructions = await generateAgentInstructions(input.agentName);
+            return {
+                success: true,
+                instructions
+            };
+        } catch (error: any) {
+            throw new TRPCError({
+                code: 'INTERNAL_SERVER_ERROR',
+                message: error.message || 'Failed to generate instructions'
+            });
+        }
     })
 })
